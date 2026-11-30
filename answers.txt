@@ -1,0 +1,76 @@
+CSE233 - Operating Systems
+Lab 5 - Process Management
+
+Exercise 1: Using fork()
+
+The fork() function creates a new process. The original process is called the parent, and the new one is called the child. The function returns 0 in the child process, a positive value in the parent, and -1 if it fails.
+
+The program checks the return value to know which process is running. getpid() displays the process ID. The parent uses waitpid() to wait until the child finishes.
+
+Exercise 2: Starting a process in the background
+
+Command:
+sleep 300 &
+
+The sleep command waits for 300 seconds. The ampersand runs it in the background, so the terminal can be used for other commands. The jobs command shows background jobs started in the current terminal session.
+
+Exercise 3: Stopping a process
+
+Find the process:
+ps aux | grep '[s]leep'
+
+Stop it:
+kill PID
+
+Replace PID with the process ID shown by the first command. To check again, run:
+ps aux | grep '[s]leep'
+
+The ps command displays running processes. The kill command sends a signal to the selected process. By default, it asks the process to stop.
+
+Exercise 4: Pausing and resuming a process
+
+Pause:
+kill -STOP PID
+
+Resume:
+kill -CONT PID
+
+STOP pauses the process without ending it. CONT allows the paused process to continue.
+
+Exercise 5: The linker
+
+The linker combines separate object files and libraries to create one executable program. It also connects functions that are used in one file but defined in another.
+
+In this exercise, file1.c contains the hello() function. file2.c contains main() and calls hello(). The two files are compiled together using:
+
+gcc file1.c file2.c -o output_program
+
+Run the program:
+./output_program
+
+Expected output:
+Hello from file1!
+
+To see what happens when a file is changed, edit the message in file1.c, run make output_program, and run the program again. The new message should appear.
+
+Exercise 6: The loader
+
+The loader prepares a program to run. It loads the executable and the shared libraries it needs into memory, then starts the program.
+
+Compile and run the example:
+gcc simple_program.c -o simple_program
+./simple_program
+
+On Linux, use:
+ldd simple_program
+
+On macOS, use:
+otool -L simple_program
+
+The command output shows the shared libraries used by the program. The library names can be different depending on the operating system.
+
+Difference between the linker and loader
+
+The linker works when the program is being built. It connects the different parts of the program and creates the executable.
+
+The loader works when the program starts. It puts the executable and its required libraries into memory so the program can run.
